@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Những bông hoa hướng dương tươi đẹp gửi đến cô Ngọc Anh - 12b32527.com</title>
-    <script src="https://tailwindcss.com"></script>
-    <script src="https://jsdelivr.net"></script>
-    <link href="https://googleapis.com" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Quicksand', sans-serif;
@@ -85,12 +83,12 @@
             transform: translateY(-2px);
             box-shadow: 0 6px 15px rgba(236, 64, 122, 0.3);
         }
-        .framed-img {
+        .locked-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transform-origin: center center;
-            transition: transform 0.08s ease-out;
+            object-position: center;
+            pointer-events: none;
             user-select: none;
         }
         ::-webkit-scrollbar { width: 8px; }
@@ -123,13 +121,7 @@
     <!-- Header -->
     <header class="sticky top-0 z-40 glass-card border-b border-pink-200 px-6 py-4 flex justify-between items-center gap-4">
         <div>
-            <div class="flex items-center gap-2 flex-wrap">
-                <h1 class="text-lg sm:text-xl md:text-2xl font-bold gradient-text leading-snug">Những bông hoa hướng dương tươi đẹp gửi đến cô Ngọc Anh</h1>
-                <span id="realtimeBadge" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    Trực tiếp
-                </span>
-            </div>
+            <h1 class="text-lg sm:text-xl md:text-2xl font-bold gradient-text leading-snug">Những bông hoa hướng dương tươi đẹp gửi đến cô Ngọc Anh</h1>
             <p class="text-xs sm:text-sm text-pink-500 font-semibold mt-0.5">từ những chú ong đáng yêu của 12b3</p>
         </div>
         <button id="adminBtn" onclick="toggleAdminModal()" class="px-4 py-2 rounded-full text-sm font-semibold border border-pink-300 text-pink-600 hover:bg-pink-50 transition shrink-0">
@@ -139,12 +131,12 @@
 
     <main class="max-w-7xl mx-auto px-4 mt-8 space-y-10">
 
-        <!-- Khu vực 2 tấm ảnh trên cùng (Chỉ Admin mới sửa & canh chỉnh khung ảnh) -->
+        <!-- Khu vực 2 tấm ảnh kỷ niệm đã khóa cố định -->
         <section class="glass-card rounded-3xl p-6">
             <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
                 <div>
                     <h2 class="text-lg font-bold text-blue-600">Khoảnh khắc kỷ niệm</h2>
-                    <p id="imageStatusText" class="text-xs text-slate-400">Đăng nhập Admin để thay đổi và canh chỉnh 2 bức ảnh</p>
+                    <p id="heroImgHint" class="text-xs text-slate-400">2 bức ảnh kỷ niệm của lớp đã được khóa cố định trên trang</p>
                 </div>
                 <span id="adminBadge" class="hidden text-xs bg-pink-100 text-pink-600 px-3 py-1 rounded-full font-bold">
                     Chế độ Admin: Đã bật
@@ -152,90 +144,26 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Khung & điều khiển Ảnh 1 -->
-                <div class="space-y-3">
-                    <div class="relative group rounded-2xl overflow-hidden border-2 border-pink-200 aspect-video bg-pink-50 flex items-center justify-center">
-                        <img id="heroImg1" src="https://unsplash.com" alt="Ảnh kỷ niệm 1" class="framed-img">
-                        <label class="admin-only hidden absolute top-3 right-3 bg-black/55 hover:bg-black/75 text-white cursor-pointer px-3.5 py-1.5 rounded-full text-xs font-bold shadow transition">
-                            Đổi ảnh 1
-                            <input id="adminImgInput1" type="file" accept="image/*" class="hidden" onchange="updateAdminImage(event, 1)">
-                        </label>
-                    </div>
-                    <!-- Bảng canh chỉnh khung ảnh 1 (chỉ hiện khi bật Admin) -->
-                    <div class="admin-only hidden p-3.5 rounded-2xl bg-white/80 border border-pink-200 space-y-2.5 text-xs">
-                        <div class="flex items-center justify-between">
-                            <span class="font-bold text-pink-600">Canh chỉnh khung ảnh 1</span>
-                            <button type="button" onclick="resetImageCrop(1)" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold transition">
-                                Đặt lại khung
-                            </button>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div>
-                                <div class="flex justify-between text-slate-600 mb-1">
-                                    <span>Thu phóng</span>
-                                    <span id="zoomVal1" class="font-bold text-pink-500">100%</span>
-                                </div>
-                                <input id="zoomSlider1" type="range" min="100" max="250" value="100" step="1" oninput="onCropSliderChange(1)" onchange="persistImageState(1)" class="w-full accent-pink-500 cursor-pointer">
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-slate-600 mb-1">
-                                    <span>Trái / Phải</span>
-                                    <span id="panXVal1" class="font-bold text-blue-500">0%</span>
-                                </div>
-                                <input id="panXSlider1" type="range" min="-50" max="50" value="0" step="1" oninput="onCropSliderChange(1)" onchange="persistImageState(1)" class="w-full accent-blue-500 cursor-pointer">
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-slate-600 mb-1">
-                                    <span>Lên / Xuống</span>
-                                    <span id="panYVal1" class="font-bold text-blue-500">0%</span>
-                                </div>
-                                <input id="panYSlider1" type="range" min="-50" max="50" value="0" step="1" oninput="onCropSliderChange(1)" onchange="persistImageState(1)" class="w-full accent-blue-500 cursor-pointer">
-                            </div>
-                        </div>
-                    </div>
+                <!-- Ảnh 1: Tập thể lớp kỷ niệm (Khóa cố định) -->
+                <div class="relative rounded-2xl overflow-hidden border-2 border-pink-200 aspect-video bg-pink-50 flex items-center justify-center">
+                    <img
+                        id="heroImg1"
+                        src="./anh1.jpg"
+                        alt="Tập thể lớp 12B3 kỷ niệm"
+                        class="locked-img"
+                        onerror="handleHeroImageError(this, 1)"
+                    >
                 </div>
 
-                <!-- Khung & điều khiển Ảnh 2 -->
-                <div class="space-y-3">
-                    <div class="relative group rounded-2xl overflow-hidden border-2 border-blue-200 aspect-video bg-blue-50 flex items-center justify-center">
-                        <img id="heroImg2" src="https://unsplash.com" alt="Ảnh kỷ niệm 2" class="framed-img">
-                        <label class="admin-only hidden absolute top-3 right-3 bg-black/55 hover:bg-black/75 text-white cursor-pointer px-3.5 py-1.5 rounded-full text-xs font-bold shadow transition">
-                            Đổi ảnh 2
-                            <input id="adminImgInput2" type="file" accept="image/*" class="hidden" onchange="updateAdminImage(event, 2)">
-                        </label>
-                    </div>
-                    <!-- Bảng canh chỉnh khung ảnh 2 (chỉ hiện khi bật Admin) -->
-                    <div class="admin-only hidden p-3.5 rounded-2xl bg-white/80 border border-blue-200 space-y-2.5 text-xs">
-                        <div class="flex items-center justify-between">
-                            <span class="font-bold text-blue-600">Canh chỉnh khung ảnh 2</span>
-                            <button type="button" onclick="resetImageCrop(2)" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold transition">
-                                Đặt lại khung
-                            </button>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div>
-                                <div class="flex justify-between text-slate-600 mb-1">
-                                    <span>Thu phóng</span>
-                                    <span id="zoomVal2" class="font-bold text-pink-500">100%</span>
-                                </div>
-                                <input id="zoomSlider2" type="range" min="100" max="250" value="100" step="1" oninput="onCropSliderChange(2)" onchange="persistImageState(2)" class="w-full accent-pink-500 cursor-pointer">
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-slate-600 mb-1">
-                                    <span>Trái / Phải</span>
-                                    <span id="panXVal2" class="font-bold text-blue-500">0%</span>
-                                </div>
-                                <input id="panXSlider2" type="range" min="-50" max="50" value="0" step="1" oninput="onCropSliderChange(2)" onchange="persistImageState(2)" class="w-full accent-blue-500 cursor-pointer">
-                            </div>
-                            <div>
-                                <div class="flex justify-between text-slate-600 mb-1">
-                                    <span>Lên / Xuống</span>
-                                    <span id="panYVal2" class="font-bold text-blue-500">0%</span>
-                                </div>
-                                <input id="panYSlider2" type="range" min="-50" max="50" value="0" step="1" oninput="onCropSliderChange(2)" onchange="persistImageState(2)" class="w-full accent-blue-500 cursor-pointer">
-                            </div>
-                        </div>
-                    </div>
+                <!-- Ảnh 2: Tập thể lớp tại Trường THPT Bảo Lộc (Khóa cố định) -->
+                <div class="relative rounded-2xl overflow-hidden border-2 border-blue-200 aspect-video bg-blue-50 flex items-center justify-center">
+                    <img
+                        id="heroImg2"
+                        src="./anh2.jpg"
+                        alt="Tập thể lớp tại Trường THPT Bảo Lộc"
+                        class="locked-img"
+                        onerror="handleHeroImageError(this, 2)"
+                    >
                 </div>
             </div>
         </section>
@@ -256,7 +184,7 @@
                     <input type="text" id="senderMsg" required placeholder="Lời cảm ơn hoặc xin lỗi gửi cô..." class="w-full px-4 py-2.5 rounded-xl border border-blue-200 focus:outline-none focus:ring-2 focus:ring-pink-300 bg-white/80">
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold text-slate-600 mb-1">File âm thanh hoặc video (tối đa 50MB)</label>
+                    <label class="block text-sm font-semibold text-slate-600 mb-1">File âm thanh hoặc video</label>
                     <input type="file" id="mediaFile" accept="audio/*,video/*" required class="w-full text-sm text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-pink-100 file:text-pink-700 hover:file:bg-pink-200 cursor-pointer">
                 </div>
                 <div class="md:col-span-3 flex justify-end mt-2">
@@ -274,10 +202,10 @@
             <div class="lg:col-span-7 glass-card rounded-3xl p-6">
                 <div class="flex justify-between items-center mb-4">
                     <h2 class="text-xl font-bold text-pink-600">Những lời cảm ơn và xin lỗi</h2>
-                    <span id="fileCount" class="text-xs font-bold bg-blue-100 text-blue-600 px-3 py-1 rounded-full">Đang tải...</span>
+                    <span id="fileCount" class="text-xs font-bold bg-blue-100 text-blue-600 px-3 py-1 rounded-full">0 lời nhắn</span>
                 </div>
                 <div id="mediaList" class="space-y-4 max-h-[600px] overflow-y-auto pr-2">
-                    <p class="text-center text-slate-400 py-10">Đang kết nối dữ liệu trực tuyến...</p>
+                    <p class="text-center text-slate-400 py-10">Chưa có lời nhắn nào. Hãy là người đầu tiên gửi tặng cô nhé!</p>
                 </div>
             </div>
 
@@ -378,7 +306,7 @@
         <div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl">
             <h3 class="text-lg font-bold text-pink-600 mb-2">Xác thực Admin</h3>
             <p class="text-xs text-slate-500 mb-4">Nhập mật khẩu để mở quyền quản trị (chỉ Admin mới biết mật khẩu).</p>
-            <input type="password" id="adminPassword" placeholder="Nhập mật khẩu..." onkeydown="if(event.key==='Enter') loginAdmin()" class="w-full px-4 py-2 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 mb-4">
+            <input type="password" id="adminPassword" placeholder="Nhập mật khẩu..." class="w-full px-4 py-2 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 mb-4">
             <div class="flex justify-end gap-2">
                 <button onclick="closeAdminModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-500 hover:bg-slate-100">Hủy</button>
                 <button onclick="loginAdmin()" class="btn-gradient text-white px-5 py-2 rounded-xl text-sm font-bold">Xác nhận</button>
@@ -388,79 +316,183 @@
 
     <script>
         // ============================================================
-        // CẤU HÌNH KẾT NỐI SUPABASE REALTIME
+        // CẤU HÌNH SUPABASE & 2 ẢNH KỶ NIỆM KHÓA CỐ ĐỊNH
         // ============================================================
-        const SUPABASE_URL = "https://supabase.co";
+        const SUPABASE_REST_URL = "https://sfwfwwyiylxdmhenfszu.supabase.co/rest/v1";
+        const SUPABASE_PROJECT_URL = "https://sfwfwwyiylxdmhenfszu.supabase.co";
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNmd2Z3d3lpeWx4ZG1oZW5mc3p1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0OTcxNzYsImV4cCI6MjExMzA3MzE3Nn0.poklweFmi0TzLF9dK2BgDc6YlTOpzgKV3S142KyczSw";
-        const BUCKET_NAME = "media-files";
-
-        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
+        const STORAGE_BUCKET = "flowers-media";
         const ADMIN_PASS = "12b32527";
+
+        // Khóa cố định đường dẫn 2 ảnh: đặt anh1.jpg và anh2.jpg cùng thư mục index.html
+        // hoặc tải lên bucket flowers-media/hero-images/anh1.jpg và anh2.jpg
+        const LOCKED_HERO_IMAGES = {
+            1: {
+                local: "./anh1.jpg",
+                storageCandidates: [
+                    `${SUPABASE_PROJECT_URL}/storage/v1/object/public/${STORAGE_BUCKET}/hero-images/anh1.jpg`,
+                    `${SUPABASE_PROJECT_URL}/storage/v1/object/public/${STORAGE_BUCKET}/hero-images/1.jpg`
+                ],
+                fallback: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80"
+            },
+            2: {
+                local: "./anh2.jpg",
+                storageCandidates: [
+                    `${SUPABASE_PROJECT_URL}/storage/v1/object/public/${STORAGE_BUCKET}/hero-images/anh2.jpg`,
+                    `${SUPABASE_PROJECT_URL}/storage/v1/object/public/${STORAGE_BUCKET}/hero-images/2.jpg`
+                ],
+                fallback: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80"
+            }
+        };
+
         let isAdmin = false;
         let allItems = [];
         let playedIds = JSON.parse(localStorage.getItem("playedIds_12b3")) || [];
         let currentRotation = 0;
         let isSpinning = false;
 
-        // Trạng thái canh chỉnh khung cho 2 bức ảnh
-        let imageCropState = {
-            1: { scale: 100, posX: 0, posY: 0, url: null },
-            2: { scale: 100, posX: 0, posY: 0, url: null }
-        };
-
         let letterData = {
             title: "Gửi cô Ngọc Anh thương mến,",
             body: "Cảm ơn cô đã luôn đồng hành, kiên nhẫn và yêu thương tập thể 12B3.\nHãy cùng bấm quay để lắng nghe một lời nhắn bất ngờ từ những chú ong đáng yêu của 12B3 nhé!"
         };
 
+        function handleHeroImageError(imgEl, slotIndex) {
+            const cfg = LOCKED_HERO_IMAGES[slotIndex];
+            if (!cfg) return;
+            const step = Number(imgEl.dataset.fallbackStep || "0");
+            if (step === 0 && cfg.storageCandidates && cfg.storageCandidates[0]) {
+                imgEl.dataset.fallbackStep = "1";
+                imgEl.src = cfg.storageCandidates[0];
+            } else if (step === 1 && cfg.storageCandidates && cfg.storageCandidates[1]) {
+                imgEl.dataset.fallbackStep = "2";
+                imgEl.src = cfg.storageCandidates[1];
+            } else if (imgEl.src !== cfg.fallback) {
+                imgEl.dataset.fallbackStep = "done";
+                imgEl.src = cfg.fallback;
+            }
+        }
+
         // ============================================================
-        // KHỞI TẠO & LẮNG NGHE THAY ĐỔI REALTIME TỪ MỌI MÁY
+        // HELPER GỌI SUPABASE REST API & STORAGE
         // ============================================================
+        function getDbHeaders(extra = {}) {
+            return {
+                "apikey": SUPABASE_ANON_KEY,
+                "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+                "Content-Type": "application/json",
+                ...extra
+            };
+        }
+
+        async function sbSelect(table, query = "") {
+            const res = await fetch(`${SUPABASE_REST_URL}/${table}${query}`, {
+                method: "GET",
+                headers: getDbHeaders()
+            });
+            const data = await res.json().catch(() => null);
+            if (!res.ok) {
+                throw new Error(data?.message || data?.error || `HTTP ${res.status} khi đọc ${table}`);
+            }
+            return Array.isArray(data) ? data : [];
+        }
+
+        async function sbInsert(table, payload) {
+            const res = await fetch(`${SUPABASE_REST_URL}/${table}`, {
+                method: "POST",
+                headers: getDbHeaders({ "Prefer": "return=representation" }),
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json().catch(() => null);
+            if (!res.ok) {
+                throw new Error(data?.message || data?.error || `HTTP ${res.status} khi thêm vào ${table}`);
+            }
+            return data;
+        }
+
+        async function sbUpsert(table, payload, onConflict = "id") {
+            const res = await fetch(`${SUPABASE_REST_URL}/${table}?on_conflict=${encodeURIComponent(onConflict)}`, {
+                method: "POST",
+                headers: getDbHeaders({
+                    "Prefer": "resolution=merge-duplicates,return=representation"
+                }),
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json().catch(() => null);
+            if (!res.ok) {
+                throw new Error(data?.message || data?.error || `HTTP ${res.status} khi cập nhật ${table}`);
+            }
+            return data;
+        }
+
+        async function sbDelete(table, filterQuery) {
+            const res = await fetch(`${SUPABASE_REST_URL}/${table}${filterQuery}`, {
+                method: "DELETE",
+                headers: getDbHeaders({ "Prefer": "return=minimal" })
+            });
+            if (!res.ok) {
+                const data = await res.json().catch(() => null);
+                throw new Error(data?.message || data?.error || `HTTP ${res.status} khi xóa khỏi ${table}`);
+            }
+        }
+
+        function sanitizeFileName(name) {
+            return String(name || "file")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-zA-Z0-9._-]/g, "_");
+        }
+
+        async function uploadToStorage(folder, file) {
+            const safeName = sanitizeFileName(file.name);
+            const path = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${safeName}`;
+            const encodedPath = path.split("/").map(encodeURIComponent).join("/");
+
+            const res = await fetch(`${SUPABASE_PROJECT_URL}/storage/v1/object/${STORAGE_BUCKET}/${encodedPath}`, {
+                method: "POST",
+                headers: {
+                    "apikey": SUPABASE_ANON_KEY,
+                    "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+                    "Content-Type": file.type || "application/octet-stream",
+                    "x-upsert": "true"
+                },
+                body: file
+            });
+
+            if (!res.ok) {
+                const errData = await res.json().catch(() => null);
+                throw new Error(errData?.message || errData?.error || `Lỗi tải file lên Storage (HTTP ${res.status})`);
+            }
+
+            const publicUrl = `${SUPABASE_PROJECT_URL}/storage/v1/object/public/${STORAGE_BUCKET}/${encodedPath}`;
+            return { publicUrl, storagePath: path };
+        }
+
+        async function removeFromStorage(storagePath) {
+            if (!storagePath) return;
+            const encodedPath = storagePath.split("/").map(encodeURIComponent).join("/");
+            await fetch(`${SUPABASE_PROJECT_URL}/storage/v1/object/${STORAGE_BUCKET}/${encodedPath}`, {
+                method: "DELETE",
+                headers: {
+                    "apikey": SUPABASE_ANON_KEY,
+                    "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+                }
+            }).catch(() => {});
+        }
+
         window.addEventListener("DOMContentLoaded", async () => {
-            await Promise.all([loadAdminImages(), loadLetterSetting(), loadMediaList()]);
-            subscribeRealtime();
+            try {
+                await Promise.all([
+                    loadLetterContent(),
+                    loadMediaList()
+                ]);
+            } catch (err) {
+                console.error("Lỗi khởi tạo Supabase:", err);
+                document.getElementById("uploadFeedback").textContent = "Chưa kết nối được bảng Supabase (hãy chạy SQL thiết lập trước).";
+            }
         });
 
-        function subscribeRealtime() {
-            sb.channel("realtime-12b3")
-                .on("postgres_changes", { event: "*", schema: "public", table: "messages" }, async () => {
-                    await loadMediaList();
-                })
-                .on("postgres_changes", { event: "*", schema: "public", table: "settings" }, async (payload) => {
-                    const key = payload.new?.key || payload.old?.key;
-                    if (key === "heroImg1" || key === "heroImg2") {
-                        await loadAdminImages();
-                    } else if (key === "letter") {
-                        await loadLetterSetting();
-                    }
-                })
-                .subscribe((status) => {
-                    const badge = document.getElementById("realtimeBadge");
-                    if (status === "SUBSCRIBED") {
-                        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Trực tiếp`;
-                    } else {
-                        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> Đang đồng bộ...`;
-                    }
-                });
-        }
-
-        async function uploadFileToStorage(file, folder) {
-            const ext = file.name.split(".").pop() || "bin";
-            const safePath = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
-
-            const { error: uploadError } = await sb.storage
-                .from(BUCKET_NAME)
-                .upload(safePath, file, { cacheControl: "3600", upsert: false });
-
-            if (uploadError) throw uploadError;
-
-            const { data } = sb.storage.from(BUCKET_NAME).getPublicUrl(safePath);
-            return data.publicUrl;
-        }
-
         // ============================================================
-        // PHÂN QUYỀN ADMIN & CANH CHỈNH KHUNG 2 TẤM ẢNH (REALTIME)
+        // PHÂN QUYỀN ADMIN (2 ẢNH ĐẦU TRANG ĐÃ KHÓA CỐ ĐỊNH)
         // ============================================================
         function toggleAdminModal() {
             if (isAdmin) {
@@ -489,181 +521,30 @@
         function updateAdminUI() {
             const adminBtn = document.getElementById("adminBtn");
             const adminBadge = document.getElementById("adminBadge");
-            const imgStatusText = document.getElementById("imageStatusText");
             const overlays = document.querySelectorAll(".admin-only");
 
             if (isAdmin) {
                 adminBtn.textContent = "Đăng xuất Admin";
                 adminBadge.classList.remove("hidden");
-                imgStatusText.textContent = "Đổi ảnh và dùng thanh trượt Thu phóng / Trái-Phải / Lên-Xuống để canh khung";
                 overlays.forEach(el => el.classList.remove("hidden"));
             } else {
                 adminBtn.textContent = "Đăng nhập Admin";
                 adminBadge.classList.add("hidden");
-                imgStatusText.textContent = "Đăng nhập Admin để thay đổi và canh chỉnh 2 bức ảnh";
                 overlays.forEach(el => el.classList.add("hidden"));
             }
             renderMediaList();
         }
 
-        function applyCropToDOM(imgNum) {
-            const state = imageCropState[imgNum];
-            const imgEl = document.getElementById(`heroImg${imgNum}`);
-            const zoomSlider = document.getElementById(`zoomSlider${imgNum}`);
-            const panXSlider = document.getElementById(`panXSlider${imgNum}`);
-            const panYSlider = document.getElementById(`panYSlider${imgNum}`);
-            const zoomVal = document.getElementById(`zoomVal${imgNum}`);
-            const panXVal = document.getElementById(`panXVal${imgNum}`);
-            const panYVal = document.getElementById(`panYVal${imgNum}`);
-
-            if (zoomSlider) zoomSlider.value = state.scale;
-            if (panXSlider) panXSlider.value = state.posX;
-            if (panYSlider) panYSlider.value = state.posY;
-            if (zoomVal) zoomVal.textContent = `${state.scale}%`;
-            if (panXVal) panXVal.textContent = `${state.posX}%`;
-            if (panYVal) panYVal.textContent = `${state.posY}%`;
-
-            if (imgEl) {
-                const zoomFactor = state.scale / 100;
-                imgEl.style.transform = `translate(${state.posX}%, ${state.posY}%) scale(${zoomFactor})`;
-            }
-        }
-
-        async function persistImageState(imgNum) {
-            const state = imageCropState[imgNum];
-            const imgEl = document.getElementById(`heroImg${imgNum}`);
-            const currentSrc = state.url || (imgEl ? imgEl.src : null);
-            if (!currentSrc) return;
-
-            try {
-                const { error } = await sb.from("settings").upsert({
-                    key: `heroImg${imgNum}`,
-                    value: {
-                        url: currentSrc,
-                        scale: state.scale,
-                        posX: state.posX,
-                        posY: state.posY,
-                        updatedAt: new Date().toLocaleString("vi-VN")
-                    }
-                });
-                if (error) throw error;
-            } catch (err) {
-                console.error("Lỗi đồng bộ thông số khung ảnh:", err);
-            }
-        }
-
-        function onCropSliderChange(imgNum) {
-            if (!isAdmin) return;
-            const scale = Number(document.getElementById(`zoomSlider${imgNum}`).value);
-            const posX = Number(document.getElementById(`panXSlider${imgNum}`).value);
-            const posY = Number(document.getElementById(`panYSlider${imgNum}`).value);
-
-            imageCropState[imgNum].scale = scale;
-            imageCropState[imgNum].posX = posX;
-            imageCropState[imgNum].posY = posY;
-
-            applyCropToDOM(imgNum);
-        }
-
-        async function resetImageCrop(imgNum) {
-            if (!isAdmin) return;
-            imageCropState[imgNum].scale = 100;
-            imageCropState[imgNum].posX = 0;
-            imageCropState[imgNum].posY = 0;
-            applyCropToDOM(imgNum);
-            await persistImageState(imgNum);
-        }
-
-        async function updateAdminImage(event, imgNum) {
-            if (!isAdmin) {
-                alert("Vui lòng đăng nhập Admin trước khi đổi ảnh!");
-                return;
-            }
-            const inputEl = event.target;
-            const file = inputEl.files && inputEl.files[0];
-            if (!file) return;
-
-            if (!file.type.startsWith("image/")) {
-                alert("Vui lòng chọn đúng file hình ảnh!");
-                inputEl.value = "";
-                return;
-            }
-
-            try {
-                document.getElementById("imageStatusText").textContent = `Đang tải ảnh ${imgNum} lên máy chủ...`;
-                const publicUrl = await uploadFileToStorage(file, "hero-images");
-
-                imageCropState[imgNum] = {
-                    scale: 100,
-                    posX: 0,
-                    posY: 0,
-                    url: publicUrl
+        // ============================================================
+        // LÁ THƯ TRƯỚC VÒNG QUAY (ADMIN CHỈNH SỬA ĐƯỢC)
+        // ============================================================
+        async function loadLetterContent() {
+            const rows = await sbSelect("letter_content", "?id=eq.1&select=*");
+            if (rows.length > 0 && rows[0].title && rows[0].body) {
+                letterData = {
+                    title: rows[0].title,
+                    body: rows[0].body
                 };
-
-                document.getElementById(`heroImg${imgNum}`).src = publicUrl;
-                applyCropToDOM(imgNum);
-                await persistImageState(imgNum);
-
-                document.getElementById("imageStatusText").textContent = `Đã cập nhật ảnh ${imgNum} cho tất cả các máy!`;
-            } catch (err) {
-                console.error("Lỗi lưu ảnh:", err);
-                alert("Không thể tải ảnh lên: " + err.message);
-                document.getElementById("imageStatusText").textContent = "Lưu ảnh thất bại.";
-            } finally {
-                inputEl.value = "";
-            }
-        }
-
-        async function loadAdminImages() {
-            try {
-                const { data, error } = await sb
-                    .from("settings")
-                    .select("*")
-                    .in("key", ["heroImg1", "heroImg2"]);
-
-                if (error) throw error;
-
-                (data || []).forEach(row => {
-                    const imgNum = row.key === "heroImg1" ? 1 : 2;
-                    const item = row.value || {};
-                    imageCropState[imgNum] = {
-                        scale: typeof item.scale === "number" ? item.scale : 100,
-                        posX: typeof item.posX === "number" ? item.posX : 0,
-                        posY: typeof item.posY === "number" ? item.posY : 0,
-                        url: item.url || null
-                    };
-                    if (item.url) {
-                        const imgEl = document.getElementById(`heroImg${imgNum}`);
-                        if (imgEl) imgEl.src = item.url;
-                    }
-                    applyCropToDOM(imgNum);
-                });
-            } catch (err) {
-                console.error("Lỗi tải ảnh Admin:", err);
-            }
-        }
-
-        // ============================================================
-        // LÁ THƯ TRƯỚC VÒNG QUAY (ADMIN CHỈNH SỬA ĐƯỢC - REALTIME)
-        // ============================================================
-        async function loadLetterSetting() {
-            try {
-                const { data, error } = await sb
-                    .from("settings")
-                    .select("*")
-                    .eq("key", "letter")
-                    .maybeSingle();
-
-                if (error) throw error;
-                if (data && data.value) {
-                    letterData = data.value;
-                    if (!document.getElementById("letterModal").classList.contains("hidden")) {
-                        document.getElementById("letterTitleView").textContent = letterData.title;
-                        document.getElementById("letterBodyView").textContent = letterData.body;
-                    }
-                }
-            } catch (err) {
-                console.error("Lỗi tải nội dung lá thư:", err);
             }
         }
 
@@ -701,19 +582,20 @@
                 alert("Tiêu đề và nội dung lá thư không được để trống!");
                 return;
             }
-            const updated = { title: newTitle, body: newBody };
-            const { error } = await sb.from("settings").upsert({
-                key: "letter",
-                value: updated
-            });
-            if (error) {
-                alert("Lỗi lưu lá thư: " + error.message);
-                return;
+            try {
+                await sbUpsert("letter_content", [{
+                    id: 1,
+                    title: newTitle,
+                    body: newBody,
+                    updated_at: new Date().toISOString()
+                }], "id");
+                letterData = { title: newTitle, body: newBody };
+                document.getElementById("letterTitleView").textContent = letterData.title;
+                document.getElementById("letterBodyView").textContent = letterData.body;
+                cancelLetterEdit();
+            } catch (err) {
+                alert("Không thể lưu lá thư lên Supabase: " + err.message);
             }
-            letterData = updated;
-            document.getElementById("letterTitleView").textContent = letterData.title;
-            document.getElementById("letterBodyView").textContent = letterData.body;
-            cancelLetterEdit();
         }
         function startSpinFromLetter() {
             closeLetterModal();
@@ -761,7 +643,7 @@
         }
 
         // ============================================================
-        // THÊM, HIỂN THỊ & XÓA FILE LỜI NHẮN (REALTIME)
+        // THÊM, HIỂN THỊ & XÓA FILE LỜI NHẮN (SUPABASE)
         // ============================================================
         document.getElementById("uploadForm").addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -780,17 +662,12 @@
                 return;
             }
 
-            if (file.size > 50 * 1024 * 1024) {
-                alert("File vượt quá 50MB. Vui lòng chọn file nhẹ hơn!");
-                return;
-            }
-
             try {
                 submitBtn.disabled = true;
                 submitBtn.textContent = "Đang tải lên...";
-                feedbackEl.textContent = "Đang tải file lên máy chủ, vui lòng giữ nguyên trang...";
+                feedbackEl.textContent = "Đang tải file lên Supabase Storage...";
 
-                const publicUrl = await uploadFileToStorage(file, "student-media");
+                const uploaded = await uploadToStorage("messages", file);
                 const lowerName = file.name.toLowerCase();
                 const detectedType = file.type || (
                     lowerName.endsWith(".mp4") || lowerName.endsWith(".mov") || lowerName.endsWith(".webm")
@@ -798,19 +675,17 @@
                         : "audio/mpeg"
                 );
 
-                const { error } = await sb.from("messages").insert([{
-                    name: name,
-                    msg: msg,
+                await sbInsert("messages", {
+                    sender_name: name,
+                    message_text: msg,
+                    file_type: detectedType,
                     file_name: file.name,
-                    mime_type: detectedType,
-                    file_url: publicUrl,
-                    created_at: new Date().toLocaleString("vi-VN")
-                }]);
-
-                if (error) throw error;
+                    media_url: uploaded.publicUrl,
+                    storage_path: uploaded.storagePath
+                });
 
                 document.getElementById("uploadForm").reset();
-                feedbackEl.textContent = "Đã lưu lời nhắn thành công!";
+                feedbackEl.textContent = "Đã gửi và lưu lời nhắn lên Supabase!";
                 await loadMediaList();
             } catch (err) {
                 console.error("Lỗi lưu lời nhắn:", err);
@@ -831,9 +706,11 @@
             if (!ok) return;
 
             try {
-                const { error } = await sb.from("messages").delete().eq("id", id);
-                if (error) throw error;
-
+                const target = allItems.find(x => x.id === id);
+                await sbDelete("messages", `?id=eq.${id}`);
+                if (target && target.storagePath) {
+                    await removeFromStorage(target.storagePath);
+                }
                 playedIds = playedIds.filter(pid => pid !== id);
                 localStorage.setItem("playedIds_12b3", JSON.stringify(playedIds));
                 await loadMediaList();
@@ -843,33 +720,22 @@
         }
 
         async function loadMediaList() {
-            try {
-                const { data, error } = await sb
-                    .from("messages")
-                    .select("*")
-                    .order("id", { ascending: false });
+            const rows = await sbSelect("messages", "?select=*&order=created_at.desc");
+            allItems = rows
+                .filter(item => Boolean(item.media_url))
+                .map(item => ({
+                    id: item.id,
+                    name: item.sender_name,
+                    msg: item.message_text,
+                    fileType: item.file_type || "audio/mpeg",
+                    fileName: item.file_name || "",
+                    mediaSrc: item.media_url,
+                    storagePath: item.storage_path || null,
+                    createdAt: item.created_at ? new Date(item.created_at).toLocaleString("vi-VN") : ""
+                }));
 
-                if (error) throw error;
-
-                allItems = (data || [])
-                    .map(item => ({
-                        ...item,
-                        fileType: item.mime_type || "",
-                        mediaSrc: item.file_url || "",
-                        createdAt: item.created_at || ""
-                    }))
-                    .filter(item => Boolean(item.mediaSrc));
-
-                const validIds = new Set(allItems.map(item => item.id));
-                playedIds = playedIds.filter(id => validIds.has(id));
-                localStorage.setItem("playedIds_12b3", JSON.stringify(playedIds));
-
-                renderMediaList();
-                drawWheel();
-            } catch (err) {
-                console.error("Lỗi tải danh sách lời nhắn:", err);
-                document.getElementById("mediaList").innerHTML = `<p class="text-center text-red-500 py-10">Lỗi kết nối dữ liệu: ${escapeHtml(err.message)}</p>`;
-            }
+            renderMediaList();
+            drawWheel();
         }
 
         function renderMediaList() {
@@ -911,7 +777,7 @@
                                </button>`
                             : `<audio src="${item.mediaSrc}" controls class="w-full mt-2"></audio>`
                         }
-                        <p class="text-[11px] text-slate-400 mt-2 text-right">${escapeHtml(item.createdAt)}</p>
+                        <p class="text-[11px] text-slate-400 mt-2 text-right">${item.createdAt}</p>
                     </div>
                 `;
             }).join("");
